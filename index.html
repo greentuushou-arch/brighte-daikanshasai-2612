@@ -89,11 +89,10 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* ── 贈りもの(クーポン＋特別セット) ─────── */
 .gifts{display:grid;gap:0;margin-top:26px}
-.gift{position:relative;padding:46px 0 40px}
-.gift+.gift{border-top:1px solid #d9ccb0}
+.gift{position:relative;padding:118px 0 40px}
 /* 商品の上を横切る赤いサテンリボンと蝶結び */
-.gift-ribbon{position:absolute;left:calc(-1 * var(--gut-l));right:calc(-1 * var(--gut-r));top:20px;height:7px;background:linear-gradient(#9b1830,#7c0f22 55%,#5c0918);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 -1px 0 #c9a24a,0 1px 0 #c9a24a;transform-origin:center}
-.bow{position:absolute;left:50%;top:-12px;width:140px;margin-left:-70px;height:auto}
+.gift-ribbon{position:absolute;left:0;right:0;top:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 12%,var(--gold) 88%,transparent);transform-origin:center}
+.bow{position:absolute;left:50%;top:3px;width:160px;margin-left:-80px;height:auto}
 .gift-cat{margin:6px 0 0;font-size:14px;font-weight:500;letter-spacing:.16em;color:var(--red)}
 .gift-name{margin:4px 0 0;font:600 min(9.4vw,42px)/1.1 var(--num);letter-spacing:.02em;color:var(--navy)}
 .gift-name.is-long{font-size:min(7.4vw,34px)}
@@ -135,7 +134,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* リボンが掛かる演出(画面に入ったとき1回だけ) */
 .js .gift-ribbon{transform:scaleX(0);transition:transform 1s cubic-bezier(.4,0,.2,1)}
-.js .gift .bow{transform:translateY(-8px);opacity:0;transition:transform .8s ease .7s,opacity .8s ease .7s}
+.js .gift .bow{transform:translateY(-6px);opacity:0;transition:transform .8s ease .4s,opacity .8s ease .4s}
 .js .gift.is-in .gift-ribbon{transform:none}
 .js .gift.is-in .bow{transform:none;opacity:1}
 
@@ -176,7 +175,7 @@ footer .law{font-size:14px;color:#c9d2ea}
   .sec{padding:56px 44px 60px}
   .pt-sec{padding:56px 44px 60px}
   /* PC: 写真を左、内容を右 */
-  .gift{display:grid;grid-template-columns:44% 1fr;grid-template-areas:"ph head" "ph cp" "ph tag" "btns btns";gap:0 28px;align-items:center;padding:54px 0 44px}
+  .gift{display:grid;grid-template-columns:44% 1fr;grid-template-areas:"ph head" "ph cp" "ph tag" "btns btns";gap:0 28px;align-items:center;padding:126px 0 44px}
   .gift-head{grid-area:head;align-self:end}
   .gift-ph{grid-area:ph;width:100%;margin:0}
   .gift-cp{grid-area:cp;margin-top:12px}
@@ -318,21 +317,8 @@ const SALE_END = Date.parse("2026-12-24T10:00:00+09:00");
 
 const pad2 = n => String(n).padStart(2, "0");
 const offHtml = off => `<span class="off"><b>${off}</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>`;
-/* 上品な蝶結び: ワインレッドのサテン、細い金のふち、長めの輪と細い垂れ(先はV字) */
-const BOW = `<svg class="bow" viewBox="0 0 200 130" aria-hidden="true"><defs>
-  <linearGradient id="lpL" x1="1" y1=".5" x2="0" y2=".3"><stop offset="0" stop-color="#5e0918"/><stop offset=".45" stop-color="#8f132a"/><stop offset=".8" stop-color="#b3213b"/><stop offset="1" stop-color="#8f132a"/></linearGradient>
-  <linearGradient id="lpR" x1="0" y1=".5" x2="1" y2=".3"><stop offset="0" stop-color="#5e0918"/><stop offset=".45" stop-color="#8f132a"/><stop offset=".8" stop-color="#b3213b"/><stop offset="1" stop-color="#8f132a"/></linearGradient>
-  <linearGradient id="tl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a0b1c"/><stop offset="1" stop-color="#93162d"/></linearGradient></defs>
-  <g stroke="#c9a24a" stroke-width=".7">
-    <path d="M95 60C90 78 80 98 62 122L72 119L75 128C92 104 101 82 103 62Z" fill="url(#tl)"/>
-    <path d="M105 60C110 80 120 100 140 121L130 119L127 128C110 104 99 82 97 62Z" fill="url(#tl)"/>
-    <path d="M96 50C84 34 62 18 40 18C22 18 16 32 26 42C38 54 68 60 96 58Z" fill="url(#lpL)"/>
-    <path d="M104 50C116 34 138 18 160 18C178 18 184 32 174 42C162 54 132 60 104 58Z" fill="url(#lpR)"/>
-  </g>
-  <path d="M96 52C78 46 56 42 34 36C44 46 66 54 96 56ZM104 52C122 46 144 42 166 36C156 46 134 54 104 56Z" fill="#4c0713" opacity=".55"/>
-  <path d="M86 40C70 28 54 22 40 22M114 40C130 28 146 22 160 22" fill="none" stroke="#e7798a" stroke-width="1.4" opacity=".55"/>
-  <path d="M92 46C96 43 104 43 108 46L110 58C105 62 95 62 90 58Z" fill="#7a0f22" stroke="#c9a24a" stroke-width=".7"/>
-  <path d="M94 48C98 46 102 46 106 48" fill="none" stroke="#e7798a" stroke-width="1.2" opacity=".6"/></svg>`;
+/* 蝶結び: 先方の素材(AdobeStock_637815258 水彩リボン・青)を images/bow.webp に書き出したもの */
+const BOW = `<img class="bow" src="images/bow.webp" alt="" width="420" height="280" loading="lazy">`;
 
 function renderAll() {
   /* ランキング: 掲載順に1〜5位。5位から順にめくれる(--i) */
