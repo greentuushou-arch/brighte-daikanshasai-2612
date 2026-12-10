@@ -26,12 +26,14 @@
   --num:"Jost","Noto Sans JP",sans-serif;
   --gut-l:max(20px,env(safe-area-inset-left,0px));
   --gut-r:max(20px,env(safe-area-inset-right,0px));
-  /* タータン(PCの両脇だけ): FVの夜空に合わせたネイビー地のブリティッシュ柄。
-     濃紺の太い縞・少し明るい紺の縞・金茶の縞・細い白線。目は細かめ(64pxで1周) */
+  /* PCの両脇(だけ): FVの夜空と同じロイヤルネイビーに、雪の結晶の地紋(金と白の細い線)と
+     FV上部の電飾のような金のぼかし光。タータン版はやめた(2026-12-10) */
   --tartan:
-    repeating-linear-gradient(90deg,rgba(3,10,36,.55) 0 14px,transparent 14px 22px,rgba(176,128,62,.62) 22px 26px,transparent 26px 32px,rgba(48,86,168,.32) 32px 44px,transparent 44px 52px,rgba(255,255,255,.5) 52px 53px,transparent 53px 64px),
-    repeating-linear-gradient(0deg,rgba(3,10,36,.55) 0 14px,transparent 14px 22px,rgba(176,128,62,.62) 22px 26px,transparent 26px 32px,rgba(48,86,168,.32) 32px 44px,transparent 44px 52px,rgba(255,255,255,.5) 52px 53px,transparent 53px 64px),
-    #0d235a;
+    radial-gradient(260px 200px at 12% 8%,rgba(246,200,110,.22),transparent 70%),
+    radial-gradient(220px 180px at 88% 14%,rgba(246,200,110,.18),transparent 70%),
+    url(images/side-snow.svg) 0 0/180px 180px,
+    radial-gradient(120% 70% at 50% 0,#173a8c,transparent 72%),
+    linear-gradient(#0b2463,#04123d);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
