@@ -5,15 +5,15 @@
     <g id="flake"><use xlink:href="#arm"/><use xlink:href="#arm" transform="rotate(60)"/><use xlink:href="#arm" transform="rotate(120)"/><use xlink:href="#arm" transform="rotate(180)"/><use xlink:href="#arm" transform="rotate(240)"/><use xlink:href="#arm" transform="rotate(300)"/></g>
   </defs>
   <g fill="none" stroke-linecap="round">
-    <use xlink:href="#flake" transform="translate(44 46)" stroke="#e2bd72" stroke-opacity=".42" stroke-width="1.3"/>
-    <use xlink:href="#flake" transform="translate(134 128) scale(.62) rotate(15)" stroke="#ffffff" stroke-opacity=".32" stroke-width="1.6"/>
-    <use xlink:href="#flake" transform="translate(140 30) scale(.38)" stroke="#e2bd72" stroke-opacity=".38" stroke-width="2"/>
-    <use xlink:href="#flake" transform="translate(36 148) scale(.42) rotate(20)" stroke="#ffffff" stroke-opacity=".28" stroke-width="2"/>
+    <use xlink:href="#flake" transform="translate(44 46)" stroke="#e2bd72" stroke-opacity=".2" stroke-width="1.3"/>
+    <use xlink:href="#flake" transform="translate(134 128) scale(.62) rotate(15)" stroke="#ffffff" stroke-opacity=".12" stroke-width="1.6"/>
+    <use xlink:href="#flake" transform="translate(140 30) scale(.38)" stroke="#e2bd72" stroke-opacity=".18" stroke-width="2"/>
+    <use xlink:href="#flake" transform="translate(36 148) scale(.42) rotate(20)" stroke="#ffffff" stroke-opacity=".1" stroke-width="2"/>
   </g>
   <g fill="#f3dca0">
-    <circle cx="96" cy="80" r="1.4" fill-opacity=".55"/>
-    <circle cx="86" cy="160" r="1" fill-opacity=".45"/>
-    <circle cx="168" cy="84" r="1.2" fill-opacity=".5"/>
-    <circle cx="12" cy="98" r="1" fill-opacity=".4"/>
+    <circle cx="96" cy="80" r="1.4" fill-opacity=".3"/>
+    <circle cx="86" cy="160" r="1" fill-opacity=".22"/>
+    <circle cx="168" cy="84" r="1.2" fill-opacity=".26"/>
+    <circle cx="12" cy="98" r="1" fill-opacity=".2"/>
   </g>
 </svg>

@@ -27,13 +27,13 @@
   --gut-l:max(20px,env(safe-area-inset-left,0px));
   --gut-r:max(20px,env(safe-area-inset-right,0px));
   /* PCの両脇(だけ): FVの夜空と同じロイヤルネイビーに、雪の結晶の地紋(金と白の細い線)と
-     FV上部の電飾のような金のぼかし光。タータン版はやめた(2026-12-10) */
+     FV上部の電飾のような金のぼかし光(どちらもごく控えめ・トーンを落とした濃紺)。タータン版はやめた(2026-12-10) */
   --tartan:
-    radial-gradient(260px 200px at 12% 8%,rgba(246,200,110,.22),transparent 70%),
-    radial-gradient(220px 180px at 88% 14%,rgba(246,200,110,.18),transparent 70%),
+    radial-gradient(260px 200px at 12% 8%,rgba(246,200,110,.08),transparent 70%),
+    radial-gradient(220px 180px at 88% 14%,rgba(246,200,110,.06),transparent 70%),
     url(images/side-snow.svg) 0 0/180px 180px,
-    radial-gradient(120% 70% at 50% 0,#173a8c,transparent 72%),
-    linear-gradient(#0b2463,#04123d);
+    radial-gradient(120% 70% at 50% 0,#0e2560,transparent 72%),
+    linear-gradient(#08194a,#030b29);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
