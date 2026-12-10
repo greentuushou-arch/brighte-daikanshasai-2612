@@ -26,11 +26,12 @@
   --num:"Jost","Noto Sans JP",sans-serif;
   --gut-l:max(20px,env(safe-area-inset-left,0px));
   --gut-r:max(20px,env(safe-area-inset-right,0px));
-  /* タータン(PCの両脇だけ): 深い赤地に金茶の縞と細い金の線。目は細かめ(56pxで1周) */
+  /* タータン(PCの両脇だけ): FVの夜空に合わせたネイビー地のブリティッシュ柄。
+     濃紺の太い縞・少し明るい紺の縞・金茶の縞・細い白線。目は細かめ(64pxで1周) */
   --tartan:
-    repeating-linear-gradient(90deg,transparent 0 12px,rgba(168,118,52,.55) 12px 21px,transparent 21px 26px,rgba(52,6,14,.4) 26px 30px,transparent 30px 42px,rgba(226,188,116,.6) 42px 43px,transparent 43px 56px),
-    repeating-linear-gradient(0deg,transparent 0 12px,rgba(168,118,52,.55) 12px 21px,transparent 21px 26px,rgba(52,6,14,.4) 26px 30px,transparent 30px 42px,rgba(226,188,116,.6) 42px 43px,transparent 43px 56px),
-    #861325;
+    repeating-linear-gradient(90deg,rgba(3,10,36,.55) 0 14px,transparent 14px 22px,rgba(176,128,62,.62) 22px 26px,transparent 26px 32px,rgba(48,86,168,.32) 32px 44px,transparent 44px 52px,rgba(255,255,255,.5) 52px 53px,transparent 53px 64px),
+    repeating-linear-gradient(0deg,rgba(3,10,36,.55) 0 14px,transparent 14px 22px,rgba(176,128,62,.62) 22px 26px,transparent 26px 32px,rgba(48,86,168,.32) 32px 44px,transparent 44px 52px,rgba(255,255,255,.5) 52px 53px,transparent 53px 64px),
+    #0d235a;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -89,8 +90,8 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .gift{position:relative;padding:46px 0 40px}
 .gift+.gift{border-top:1px solid #d9ccb0}
 /* 商品の上を横切る赤いサテンリボンと蝶結び */
-.gift-ribbon{position:absolute;left:calc(-1 * var(--gut-l));right:calc(-1 * var(--gut-r));top:18px;height:10px;background:linear-gradient(#d23148,var(--red) 50%,var(--red-dk));transform-origin:left center}
-.bow{position:absolute;left:50%;top:-8px;width:128px;margin-left:-64px;height:auto;transform-origin:50% 45%}
+.gift-ribbon{position:absolute;left:calc(-1 * var(--gut-l));right:calc(-1 * var(--gut-r));top:20px;height:7px;background:linear-gradient(#9b1830,#7c0f22 55%,#5c0918);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 -1px 0 #c9a24a,0 1px 0 #c9a24a;transform-origin:center}
+.bow{position:absolute;left:50%;top:-12px;width:140px;margin-left:-70px;height:auto}
 .gift-cat{margin:6px 0 0;font-size:14px;font-weight:500;letter-spacing:.16em;color:var(--red)}
 .gift-name{margin:4px 0 0;font:600 min(9.4vw,42px)/1.1 var(--num);letter-spacing:.02em;color:var(--navy)}
 .gift-name.is-long{font-size:min(7.4vw,34px)}
@@ -131,8 +132,8 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .off__u .k{font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:.4em;letter-spacing:.04em}
 
 /* リボンが掛かる演出(画面に入ったとき1回だけ) */
-.js .gift-ribbon{transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.js .gift .bow{transform:scale(.3) rotate(-12deg);opacity:0;transition:transform .55s cubic-bezier(.3,1.5,.5,1) .6s,opacity .3s .6s}
+.js .gift-ribbon{transform:scaleX(0);transition:transform 1s cubic-bezier(.4,0,.2,1)}
+.js .gift .bow{transform:translateY(-8px);opacity:0;transition:transform .8s ease .7s,opacity .8s ease .7s}
 .js .gift.is-in .gift-ribbon{transform:none}
 .js .gift.is-in .bow{transform:none;opacity:1}
 
@@ -315,16 +316,21 @@ const SALE_END = Date.parse("2026-12-24T10:00:00+09:00");
 
 const pad2 = n => String(n).padStart(2, "0");
 const offHtml = off => `<span class="off"><b>${off}</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>`;
-/* 細身のサテンの蝶結び: 尖った輪2つ・折り目・V字に切った垂れ */
-const BOW = `<svg class="bow" viewBox="0 0 160 92" aria-hidden="true"><defs>
-  <linearGradient id="bwA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2465b"/><stop offset=".5" stop-color="#b3132b"/><stop offset="1" stop-color="#6e0816"/></linearGradient>
-  <linearGradient id="bwB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2465b"/><stop offset=".5" stop-color="#b3132b"/><stop offset="1" stop-color="#6e0816"/></linearGradient></defs>
-  <path d="M74 44L54 90l7-4 5 6 14-46z" fill="#8e0d20"/><path d="M86 44l20 46-7-4-5 6-14-46z" fill="#9c0f24"/>
-  <path d="M74 40L20 8c-6-3-11 1-10 7l6 30c1 6 6 8 11 6z" fill="url(#bwA)"/>
-  <path d="M86 40l54-32c6-3 11 1 10 7l-6 30c-1 6-6 8-11 6z" fill="url(#bwB)"/>
-  <path d="M70 41L28 30M90 41l42-11" stroke="#f07a8a" stroke-width="1.6" opacity=".7"/>
-  <path d="M71 34L22 14M89 34l49-20" stroke="#5c0612" stroke-width="1" opacity=".5"/>
-  <rect x="71" y="33" width="18" height="17" rx="3" fill="#a3112a"/><rect x="73" y="35" width="14" height="4" rx="2" fill="#e5596c" opacity=".7"/></svg>`;
+/* 上品な蝶結び: ワインレッドのサテン、細い金のふち、長めの輪と細い垂れ(先はV字) */
+const BOW = `<svg class="bow" viewBox="0 0 200 130" aria-hidden="true"><defs>
+  <linearGradient id="lpL" x1="1" y1=".5" x2="0" y2=".3"><stop offset="0" stop-color="#5e0918"/><stop offset=".45" stop-color="#8f132a"/><stop offset=".8" stop-color="#b3213b"/><stop offset="1" stop-color="#8f132a"/></linearGradient>
+  <linearGradient id="lpR" x1="0" y1=".5" x2="1" y2=".3"><stop offset="0" stop-color="#5e0918"/><stop offset=".45" stop-color="#8f132a"/><stop offset=".8" stop-color="#b3213b"/><stop offset="1" stop-color="#8f132a"/></linearGradient>
+  <linearGradient id="tl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a0b1c"/><stop offset="1" stop-color="#93162d"/></linearGradient></defs>
+  <g stroke="#c9a24a" stroke-width=".7">
+    <path d="M95 60C90 78 80 98 62 122L72 119L75 128C92 104 101 82 103 62Z" fill="url(#tl)"/>
+    <path d="M105 60C110 80 120 100 140 121L130 119L127 128C110 104 99 82 97 62Z" fill="url(#tl)"/>
+    <path d="M96 50C84 34 62 18 40 18C22 18 16 32 26 42C38 54 68 60 96 58Z" fill="url(#lpL)"/>
+    <path d="M104 50C116 34 138 18 160 18C178 18 184 32 174 42C162 54 132 60 104 58Z" fill="url(#lpR)"/>
+  </g>
+  <path d="M96 52C78 46 56 42 34 36C44 46 66 54 96 56ZM104 52C122 46 144 42 166 36C156 46 134 54 104 56Z" fill="#4c0713" opacity=".55"/>
+  <path d="M86 40C70 28 54 22 40 22M114 40C130 28 146 22 160 22" fill="none" stroke="#e7798a" stroke-width="1.4" opacity=".55"/>
+  <path d="M92 46C96 43 104 43 108 46L110 58C105 62 95 62 90 58Z" fill="#7a0f22" stroke="#c9a24a" stroke-width=".7"/>
+  <path d="M94 48C98 46 102 46 106 48" fill="none" stroke="#e7798a" stroke-width="1.2" opacity=".6"/></svg>`;
 
 function renderAll() {
   /* ランキング: 掲載順に1〜5位。5位から順にめくれる(--i) */
