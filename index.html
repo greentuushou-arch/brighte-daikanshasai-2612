@@ -88,27 +88,24 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .sec-tie{display:block;width:64px;height:3px;margin:14px auto 0;background:var(--red)}
 
 /* ── 贈りもの(クーポン＋特別セット) ─────── */
-.gifts{display:grid;gap:0;margin-top:26px}
-.gift{position:relative;padding:118px 0 40px}
+.gifts{display:grid;gap:78px;margin-top:76px}
+.gift{position:relative;padding:58px 20px 26px;background:#fbf7ee;border:5px solid #9fc4ef;border-radius:22px;box-shadow:inset 0 0 0 3px #fbf7ee,inset 0 0 0 4px #cfe0f6}
 /* 商品の上を横切る赤いサテンリボンと蝶結び */
-.gift-ribbon{position:absolute;left:0;right:0;top:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 12%,var(--gold) 88%,transparent);transform-origin:center}
-.bow{position:absolute;left:50%;top:3px;width:160px;margin-left:-80px;height:auto}
-.gift-cat{margin:6px 0 0;font-size:14px;font-weight:500;letter-spacing:.16em;color:var(--red)}
-.gift-name{margin:4px 0 0;font:600 min(9.4vw,42px)/1.1 var(--num);letter-spacing:.02em;color:var(--navy)}
-.gift-name.is-long{font-size:min(7.4vw,34px)}
-.gift-kana{margin:4px 0 0;font-size:14px;letter-spacing:.14em;color:var(--mute)}
-.gift-ph{display:block;position:relative;width:min(84%,360px);margin:18px auto 0}
-.gift-ph img{width:100%;aspect-ratio:1;border-radius:2px;box-shadow:0 14px 26px rgba(40,30,10,.22)}
+.bow{position:absolute;left:50%;top:-58px;width:156px;margin-left:-78px;height:auto}
+.gift-name{margin:2px 0 0;font:600 min(9vw,56px)/1.1 var(--num);letter-spacing:.02em;color:var(--navy)}
+.gift-name.is-long{font-size:min(7.6vw,40px)}
+.gift-kana{margin:0;font-size:clamp(15px,4.2vw,19px);font-weight:500;letter-spacing:.14em;color:var(--navy)}
+.gift-ph{display:block;position:relative;width:min(88%,360px);margin:18px auto 0}
+.gift-ph img{width:100%;aspect-ratio:1;border-radius:2px}
 .gift-cp{margin:22px 0 0}
-.gift-lb{margin:0;font-size:18px;font-weight:700;letter-spacing:.2em;color:var(--navy)}
-.gift-off{margin:8px 0 0;font-size:min(16vw,84px);line-height:1;color:var(--red)}
-.gift-after{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin:14px 0 0;color:var(--navy);white-space:nowrap}
+.gift-lb{margin:8px 0 0;font-size:min(8.6vw,40px);font-weight:700;line-height:1.1;letter-spacing:.08em;color:var(--red)}
+.gift-off{margin:0;font-size:min(17vw,96px);line-height:1;color:var(--red)}
+.gift-after{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin:18px 0 0;color:var(--navy);white-space:nowrap}
 .gift-after span{flex-basis:100%;margin-bottom:6px;font-size:16px;font-weight:700;letter-spacing:.08em}
 .gift-after b{font:500 min(11vw,52px)/1 var(--num);letter-spacing:.01em}
 .gift-after small{font-size:min(5vw,22px);font-weight:700}
 /* 特別セット = 紐で吊るした荷札 */
-.tag-string{display:block;width:2px;height:26px;margin:14px auto 0;background:linear-gradient(var(--gold),#a98330)}
-.tag{position:relative;width:min(100%,380px);margin:0 auto;padding:14px 18px 12px 34px;background:#fffdf7;color:var(--ink);clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%);box-shadow:inset 0 0 0 1px #cdb98e}
+.tag{position:relative;width:min(100%,380px);margin:20px auto 0;padding:14px 18px 12px 34px;background:#fffdf7;color:var(--ink);clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%);box-shadow:inset 0 0 0 1px #cdb98e}
 .tag::before{content:"";position:absolute;left:12px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1.5px #b9a578}
 .tag-h{margin:0;display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 10px;font-size:17px;font-weight:700;letter-spacing:.1em;color:var(--green)}
 .tag-items{margin:4px 0 0;font-size:16px;line-height:1.7}
@@ -133,9 +130,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .off__u .k{font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:.4em;letter-spacing:.04em}
 
 /* リボンが掛かる演出(画面に入ったとき1回だけ) */
-.js .gift-ribbon{transform:scaleX(0);transition:transform 1s cubic-bezier(.4,0,.2,1)}
 .js .gift .bow{transform:translateY(-6px);opacity:0;transition:transform .8s ease .4s,opacity .8s ease .4s}
-.js .gift.is-in .gift-ribbon{transform:none}
 .js .gift.is-in .bow{transform:none;opacity:1}
 
 /* ── ポイント20%還元(紺の帯) ─────── */
@@ -175,12 +170,15 @@ footer .law{font-size:14px;color:#c9d2ea}
   .sec{padding:56px 44px 60px}
   .pt-sec{padding:56px 44px 60px}
   /* PC: 写真を左、内容を右 */
-  .gift{display:grid;grid-template-columns:44% 1fr;grid-template-areas:"ph head" "ph cp" "ph tag" "btns btns";gap:0 28px;align-items:center;padding:126px 0 44px}
-  .gift-head{grid-area:head;align-self:end}
-  .gift-ph{grid-area:ph;width:100%;margin:0}
-  .gift-cp{grid-area:cp;margin-top:12px}
-  .gift-off{font-size:72px}
-  .gift .tag-wrap{grid-area:tag}
+  .gifts{gap:84px;margin-top:84px}
+  .gift{display:grid;grid-template-columns:40% minmax(0,1fr);grid-template-areas:"head head" "ph cp" "ph tag" "btns btns";gap:0 26px;align-items:center;padding:62px 34px 32px}
+  .gift-head{grid-area:head}
+  .gift-ph{grid-area:ph;width:100%;margin:22px 0 0}
+  .gift-cp{grid-area:cp;align-self:end;margin:22px 0 0}
+  .gift-off{font-size:74px}
+  .gift-lb{font-size:34px}
+  .gift .tag-wrap{grid-area:tag;align-self:start}
+  .gift .tag{margin-top:16px}
   .gift .btns{grid-area:btns;grid-template-columns:1.3fr 1fr;width:100%;margin-top:26px}
   .caution{padding:44px}
 }
@@ -335,20 +333,18 @@ function renderAll() {
 
   document.getElementById("gifts").innerHTML = GIFTS.map(g => `
     <article class="gift" id="${g.id}">
-      <span class="gift-ribbon" aria-hidden="true"></span>${BOW}
-      <a class="gift-ph" href="${g.url}"><img src="images/${g.img}" alt="${g.name} ${g.kana}" width="1000" height="1000" loading="lazy"></a>
+      ${BOW}
       <div class="gift-head">
-        <p class="gift-cat">${g.cat}</p>
-        <h3 class="gift-name${g.long ? " is-long" : ""}">${g.name}</h3>
         <p class="gift-kana">${g.kana}</p>
+        <h3 class="gift-name${g.long ? " is-long" : ""}">${g.name}</h3>
       </div>
+      <a class="gift-ph" href="${g.url}"><img src="images/${g.img}" alt="${g.name} ${g.kana}" width="1000" height="1000" loading="lazy"></a>
       <div class="gift-cp">
-        <p class="gift-lb">クーポン</p>
         <p class="gift-off">${offHtml(g.off)}</p>
+        <p class="gift-lb">クーポン</p>
         <p class="gift-after"><span>クーポン利用で</span><b>${g.after}</b><small>円相当</small></p>
       </div>
       <div class="tag-wrap">
-        <span class="tag-string" aria-hidden="true"></span>
         <div class="tag">
           <p class="tag-h">さらに特別セット付き</p>
           <p class="tag-items">${g.setItems.split("・").map(t => `<span>${t}</span>`).join("・")}</p>
