@@ -61,7 +61,8 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 /* ── ランキング(パタパタ掲示板)。背景はFVの夜空の紺 ─────── */
 .rank-sec{padding:26px 0 34px;background:#021545}
 .bt{margin:0 16px;padding:16px 12px 14px;border-radius:10px;background:#141210;border:3px solid var(--gold);box-shadow:inset 0 0 0 3px #000,0 12px 30px rgba(0,0,0,.4);text-align:center}
-.bt__head{display:inline-block;margin:0;padding:6px 26px;border-radius:999px;background:var(--gold);color:#241a02;font-weight:700;font-size:20px;letter-spacing:.12em}
+.bt__head{display:inline-flex;align-items:center;gap:10px;margin:0;padding:7px 26px 7px 20px;border-radius:999px;background:var(--gold);color:#241a02;font-weight:700;font-size:20px;letter-spacing:.1em;white-space:nowrap}
+.bt__head .crown{width:30px;height:auto;fill:#5a3e05}
 .bt__rows{display:grid;gap:8px;margin-top:14px}
 .bt__row{display:grid;grid-template-columns:84px 80px minmax(0,1fr);align-items:center;gap:10px;padding:8px;border-radius:6px;background:linear-gradient(180deg,#2a2522 0 50%,#211d1a 50% 100%);text-align:left;text-decoration:none;transition:background .2s}
 .bt__row:hover{background:linear-gradient(180deg,#3a322c 0 50%,#2c2622 50% 100%)}
@@ -89,7 +90,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* ── 贈りもの(クーポン＋特別セット) ─────── */
 .gifts{display:grid;gap:78px;margin-top:76px}
-.gift{position:relative;padding:58px 20px 26px;background:#fbf7ee;border:5px solid #9fc4ef;border-radius:22px;box-shadow:inset 0 0 0 3px #fbf7ee,inset 0 0 0 4px #cfe0f6}
+.gift{position:relative;padding:58px 20px 26px;background:#fbf7ee;border:4px solid #c8141f;border-radius:22px;box-shadow:inset 0 0 0 4px #fbf7ee,inset 0 0 0 5px #e9b3b6}
 /* 商品の上を横切る赤いサテンリボンと蝶結び */
 .bow{position:absolute;left:50%;top:-58px;width:156px;margin-left:-78px;height:auto}
 .gift-name{margin:2px 0 0;font:600 min(9vw,56px)/1.1 var(--num);letter-spacing:.02em;color:var(--navy)}
@@ -139,16 +140,14 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .pt-sec::before{top:8px}
 .pt-sec::after{bottom:8px}
 .pt-sec .sec-pre{color:#f3dca0}
-.pt-big{margin:8px 0 0;display:flex;justify-content:center;align-items:center;gap:10px;color:#f3dca0}
-.pt-big .pt-lb{font-size:clamp(22px,6.4vw,34px);font-weight:700;letter-spacing:.06em;color:#fff}
-.pt-big .off{font-size:min(26vw,140px)}
-.pts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
-.pt-card{display:block;padding:12px 12px 16px;background:var(--paper);color:var(--ink);text-decoration:none;border-radius:2px}
-.pt-card img{width:100%;aspect-ratio:1}
-.pt-card h3{margin:10px 0 0;font:600 clamp(16px,4.6vw,22px)/1.2 var(--num);letter-spacing:.02em;color:var(--navy)}
-.pt-card p{margin:2px 0 0;font-size:14px;color:var(--mute)}
-.pt-card .more{display:block;margin-top:10px;padding:9px 6px;border:1px solid var(--navy);border-radius:999px;font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--navy)}
-.pt-card:hover .more{background:var(--navy);color:#fff}
+.pt-sec .sec-h{color:#fff}
+.pt-sec .sec-tie{background:var(--gold)}
+.gift.is-pt{color:var(--ink);text-align:center}
+.gift-pt{display:flex;justify-content:center;align-items:center;gap:8px;margin:0;color:var(--red)}
+.gift-pt .lb{font-size:min(6.4vw,32px);font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.gift-pt .off{font-size:min(22vw,118px)}
+.gift-ptnote{margin:12px 0 0;font-size:16px;color:var(--ink)}
+.gift.is-pt .btn{font-size:16px}
 
 /* ── 注意・フッター ─────── */
 .caution{padding:40px var(--gut-r) 44px var(--gut-l);text-align:center}
@@ -180,6 +179,10 @@ footer .law{font-size:14px;color:#c9d2ea}
   .gift .tag-wrap{grid-area:tag;align-self:start}
   .gift .tag{margin-top:16px}
   .gift .btns{grid-area:btns;grid-template-columns:1.3fr 1fr;width:100%;margin-top:26px}
+  .gift.is-pt .gift-pt{flex-direction:column;gap:6px}
+  .gift.is-pt .gift-pt .off{font-size:104px}
+  .gift.is-pt .gift-cp{align-self:center;margin-top:22px}
+  .gift.is-pt .btns{grid-template-columns:1fr;width:min(100%,440px);margin-inline:auto}
   .caution{padding:44px}
 }
 
@@ -231,7 +234,7 @@ footer .law{font-size:14px;color:#c9d2ea}
 <!-- ▼ ランキング(パタパタ掲示板。並びはページの掲載順) -->
 <section class="rank-sec" id="ranking">
   <div class="bt">
-    <p class="bt__head">人気ランキング</p>
+    <p class="bt__head"><svg class="crown" viewBox="0 0 40 28" aria-hidden="true"><path d="M3 9l8 7 9-13 9 13 8-7-3 16H6z"/><rect x="6" y="24" width="28" height="3" rx="1"/><circle cx="3" cy="8" r="2.4"/><circle cx="20" cy="3" r="2.4"/><circle cx="37" cy="8" r="2.4"/></svg><span>Brighte 人気ランキング</span></p>
     <div class="bt__rows" id="rankRows"></div>
   </div>
 </section>
@@ -247,8 +250,9 @@ footer .law{font-size:14px;color:#c9d2ea}
 <!-- ▼ ポイント20%還元 -->
 <section class="pt-sec" id="point">
   <p class="sec-pre">対象商品</p>
-  <p class="pt-big"><span class="pt-lb">ポイント</span><span class="off"><b>20</b><span class="off__u"><i class="p">%</i><i class="k">還元</i></span></span></p>
-  <div class="pts" id="pts"></div>
+  <h2 class="sec-h">ポイント20%還元</h2>
+  <span class="sec-tie" aria-hidden="true"></span>
+  <div class="gifts" id="pts"></div>
 </section>
 
 <section class="caution">
@@ -306,8 +310,8 @@ const GIFTS = [
    coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-3d138/"}
 ];
 const POINTS = [
-  {id:"p-brush", name:"ELEKI BRUSH＋", kana:"ブラシ型美顔器", img:"brush.webp", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
-  {id:"p-pointer", name:"FACE HEART POINTER", kana:"カッサ×ポインター", img:"pointer.webp", url:"https://item.rakuten.co.jp/brighte-onlineshop/br-hfp405/"}
+  {id:"p-brush", name:"ELEKI BRUSH＋", kana:"ブラシ型美顔器", yomi:"エレキブラシプラス", note:"頭皮・顔・ボディに使える美顔器", img:"brush.webp", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
+  {id:"p-pointer", name:"FACE HEART POINTER", kana:"カッサ×ポインター", yomi:"フェイスハートポインター", note:"カッサとポインターがひとつに", img:"pointer.webp", url:"https://item.rakuten.co.jp/brighte-onlineshop/br-hfp405/"}
 ];
 const RANK = ["g-lift", "p-brush", "g-dryer", "g-iron", "p-pointer"];
 const SALE_START = Date.parse("2026-12-19T10:00:00+09:00");
@@ -316,8 +320,8 @@ const SALE_END = Date.parse("2026-12-24T10:00:00+09:00");
 
 const pad2 = n => String(n).padStart(2, "0");
 const offHtml = off => `<span class="off"><b>${off}</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span>`;
-/* 蝶結び: 先方の素材(AdobeStock_637815258 水彩リボン・青)を images/bow.webp に書き出したもの */
-const BOW = `<img class="bow" src="images/bow.webp" alt="" width="420" height="280" loading="lazy">`;
+/* 蝶結び: 先方の素材(リボン.png 赤いサテン)を images/bow-red.webp に書き出したもの。前の水彩(青)は images/bow.webp */
+const BOW = `<img class="bow" src="images/bow-red.webp" alt="" width="420" height="286" loading="lazy">`;
 
 function renderAll() {
   /* ランキング: RANK の順に1〜5位。5位から順にめくれる(--i) */
@@ -359,12 +363,21 @@ function renderAll() {
     </article>`).join("");
 
   document.getElementById("pts").innerHTML = POINTS.map(p => `
-    <a class="pt-card" id="${p.id}" href="${p.url}">
-      <img src="images/${p.img}" alt="${p.name} ${p.kana}" width="640" height="640" loading="lazy">
-      <h3>${p.name}</h3>
-      <p>${p.kana}</p>
-      <span class="more">商品ページへ</span>
-    </a>`).join("");
+    <article class="gift is-pt" id="${p.id}">
+      ${BOW}
+      <div class="gift-head">
+        <p class="gift-kana">${p.yomi}</p>
+        <h3 class="gift-name">${p.name}</h3>
+      </div>
+      <a class="gift-ph" href="${p.url}"><img src="images/${p.img}" alt="${p.name} ${p.yomi}" width="1000" height="1000" loading="lazy"></a>
+      <div class="gift-cp">
+        <p class="gift-pt"><span class="lb">ポイント</span><span class="off"><b>20</b><span class="off__u"><i class="p">%</i><i class="k">還元</i></span></span></p>
+        <p class="gift-ptnote">${p.note}</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-coupon" href="${p.url}">${p.name}の商品ページへ</a>
+      </div>
+    </article>`).join("");
 
   document.getElementById("railNav").innerHTML =
     GIFTS.map(g => `<li><a href="#${g.id}" data-nav="${g.id}"><b>${g.name}</b><small>${g.off}円OFFクーポン＋特別セット</small></a></li>`).join("") +
