@@ -90,27 +90,40 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 /* ── 贈りもの(クーポン＋特別セット) ─────── */
 .gifts{display:grid;gap:78px;margin-top:76px}
-.gift{position:relative;padding:58px 20px 26px;background:#fbf7ee;border:4px solid #c8141f;border-radius:22px;box-shadow:inset 0 0 0 4px #fbf7ee,inset 0 0 0 5px #e9b3b6}
+/* カード: スーパーSALE最終ページと同じ並び(バナー→カテゴリ→商品名→点線の下にクーポン→ボタン) */
+.gift{--notch:var(--paper);position:relative;padding:56px 18px 0;text-align:center;color:var(--ink);background:#fbf7ee;border:4px solid #c8141f;border-radius:22px;box-shadow:inset 0 0 0 4px #fbf7ee,inset 0 0 0 5px #e9b3b6}
 /* 商品の上を横切る赤いサテンリボンと蝶結び */
-.bow{position:absolute;left:50%;top:-58px;width:156px;margin-left:-78px;height:auto}
-.gift-name{margin:2px 0 0;font:600 min(9vw,56px)/1.1 var(--num);letter-spacing:.02em;color:var(--navy)}
-.gift-name.is-long{font-size:min(7.6vw,40px)}
-.gift-kana{margin:0;font-size:clamp(15px,4.2vw,19px);font-weight:500;letter-spacing:.14em;color:var(--navy)}
-.gift-ph{display:block;position:relative;width:min(88%,360px);margin:18px auto 0}
-.gift-ph img{width:100%;aspect-ratio:1;border-radius:2px}
-.gift-cp{margin:22px 0 0}
-.gift-lb{margin:8px 0 0;font-size:min(8.6vw,40px);font-weight:700;line-height:1.1;letter-spacing:.08em;color:var(--red)}
-.gift-off{margin:0;font-size:min(17vw,96px);line-height:1;color:var(--red)}
-.gift-after{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin:18px 0 0;color:var(--navy);white-space:nowrap}
-.gift-after span{flex-basis:100%;margin-bottom:6px;font-size:16px;font-weight:700;letter-spacing:.08em}
-.gift-after b{font:500 min(11vw,52px)/1 var(--num);letter-spacing:.01em}
-.gift-after small{font-size:min(5vw,22px);font-weight:700}
+.bow{position:absolute;left:50%;top:-58px;width:156px;margin-left:-78px;height:auto}            
 /* 特別セット = 紐で吊るした荷札 */
 .tag{position:relative;width:min(100%,380px);margin:20px auto 0;padding:14px 18px 12px 34px;background:#fffdf7;color:var(--ink);clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%);box-shadow:inset 0 0 0 1px #cdb98e}
 .tag::before{content:"";position:absolute;left:12px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1.5px #b9a578}
 .tag-h{margin:0;display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 10px;font-size:17px;font-weight:700;letter-spacing:.1em;color:var(--green)}
 .tag-items{margin:4px 0 0;font-size:16px;line-height:1.7}
 .tag-items span{white-space:nowrap}
+.gift-bn{display:grid;grid-template-columns:48% 1fr;align-items:center;gap:4%;aspect-ratio:720/480;padding:4%;background:radial-gradient(80% 90% at 100% 0,rgba(200,20,31,.08),transparent 60%),#fff;border-radius:10px;box-shadow:inset 0 0 0 1px #e6dcc6;text-decoration:none;color:var(--navy)}
+.gift-bn img{width:100%;aspect-ratio:1;border-radius:6px}
+.gift-bn p{margin:0;display:grid;justify-items:center;gap:6px;text-align:center}
+.gift-bn .bn-brand{font:500 clamp(14px,3.6vw,18px)/1 var(--num);letter-spacing:.12em}
+.gift-bn .bn-deal{font-size:min(10vw,52px);line-height:1;color:var(--red)}
+.gift-bn .bn-deal.is-pt{font-size:min(15vw,78px)}
+.gift-bn .bn-lb{font-size:clamp(16px,4.6vw,24px);font-weight:700;letter-spacing:.06em;color:var(--red)}
+.gift-bn .bn-plus{padding:3px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:clamp(14px,3.6vw,17px);font-weight:700;letter-spacing:.06em}
+.gift-cat{display:inline-block;margin:18px 0 0;padding:3px 14px;border-radius:999px;background:var(--red);color:#fff;font-size:15px;font-weight:500;letter-spacing:.1em;line-height:1.6}
+.gift-name{margin:10px 0 0;font:600 min(10vw,48px)/1.1 var(--num);letter-spacing:.02em;color:var(--navy)}
+.gift-name.is-long{font-size:min(8.4vw,36px)}
+.gift-kana{margin:6px 0 0;font-size:15px;letter-spacing:.14em;color:var(--mute)}
+.gift-stub{position:relative;margin:22px -18px 0;padding:26px 18px 26px;background:radial-gradient(90% 80% at 50% 0,rgba(200,20,31,.06),transparent 70%);border-radius:0 0 18px 18px}
+.gift-stub::before{content:"";position:absolute;left:18px;right:18px;top:0;border-top:2px dashed #e2a9ac}
+.gift-stub::after{content:"";position:absolute;left:-18px;right:-18px;top:-14px;height:28px;background:radial-gradient(circle at 0 50%,var(--notch) 13px,transparent 14px) left/28px 28px no-repeat,radial-gradient(circle at 100% 50%,var(--notch) 13px,transparent 14px) right/28px 28px no-repeat}
+.gift-lb{margin:0;font-size:22px;font-weight:700;letter-spacing:.2em;color:var(--red)}
+.gift-off{margin:12px 0 0;font-size:min(19vw,104px);line-height:1;color:var(--red)}
+.gift-after{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin:18px 0 0;color:var(--navy);white-space:nowrap}
+.gift-after span{flex-basis:100%;margin-bottom:6px;font-size:16px;font-weight:700;letter-spacing:.08em}
+.gift-after b{font:500 min(11vw,52px)/1 var(--num);letter-spacing:.01em}
+.gift-after small{font-size:min(5vw,22px);font-weight:700}
+.gift.is-pt{--notch:var(--navy)}
+.gift.is-pt .gift-off .off{font-size:min(22vw,118px)}
+.gift.is-pt .btn{font-size:16px}
 .btns{display:grid;gap:10px;width:min(100%,420px);margin:24px auto 0}
 .btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:10px 16px;border-radius:999px;text-decoration:none;text-align:center;font-weight:700;font-size:17px;line-height:1.4;letter-spacing:.08em;transition:filter .2s,transform .12s,background .2s,color .2s}
 .btn:active{transform:translateY(2px)}
@@ -141,13 +154,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .pt-sec::after{bottom:8px}
 .pt-sec .sec-pre{color:#f3dca0}
 .pt-sec .sec-h{color:#fff}
-.pt-sec .sec-tie{background:var(--gold)}
-.gift.is-pt{color:var(--ink);text-align:center}
-.gift-pt{display:flex;justify-content:center;align-items:center;gap:8px;margin:0;color:var(--red)}
-.gift-pt .lb{font-size:min(6.4vw,32px);font-weight:700;letter-spacing:.04em;white-space:nowrap}
-.gift-pt .off{font-size:min(22vw,118px)}
-.gift-ptnote{margin:12px 0 0;font-size:16px;color:var(--ink)}
-.gift.is-pt .btn{font-size:16px}
+.pt-sec .sec-tie{background:var(--gold)}      
 
 /* ── 注意・フッター ─────── */
 .caution{padding:40px var(--gut-r) 44px var(--gut-l);text-align:center}
@@ -168,21 +175,13 @@ footer .law{font-size:14px;color:#c9d2ea}
 @media (min-width:768px){
   .sec{padding:56px 44px 60px}
   .pt-sec{padding:56px 44px 60px}
-  /* PC: 写真を左、内容を右 */
   .gifts{gap:84px;margin-top:84px}
-  .gift{display:grid;grid-template-columns:40% minmax(0,1fr);grid-template-areas:"head head" "ph cp" "ph tag" "btns btns";gap:0 26px;align-items:center;padding:62px 34px 32px}
-  .gift-head{grid-area:head}
-  .gift-ph{grid-area:ph;width:100%;margin:22px 0 0}
-  .gift-cp{grid-area:cp;align-self:end;margin:22px 0 0}
-  .gift-off{font-size:74px}
-  .gift-lb{font-size:34px}
-  .gift .tag-wrap{grid-area:tag;align-self:start}
-  .gift .tag{margin-top:16px}
-  .gift .btns{grid-area:btns;grid-template-columns:1.3fr 1fr;width:100%;margin-top:26px}
-  .gift.is-pt .gift-pt{flex-direction:column;gap:6px}
-  .gift.is-pt .gift-pt .off{font-size:104px}
-  .gift.is-pt .gift-cp{align-self:center;margin-top:22px}
-  .gift.is-pt .btns{grid-template-columns:1fr;width:min(100%,440px);margin-inline:auto}
+  .gift{padding:60px 30px 0}
+  .gift-name{font-size:44px}
+  .gift-name.is-long{font-size:36px}
+  .gift-stub{margin-inline:-30px;padding:30px 30px 32px}
+  .gift-stub .btns{grid-template-columns:1.3fr 1fr;width:100%}
+  .gift.is-pt .gift-stub .btns{grid-template-columns:1fr;width:min(100%,440px)}
   .caution{padding:44px}
 }
 
@@ -299,10 +298,10 @@ footer .law{font-size:14px;color:#c9d2ea}
    POINTS : ポイント20%還元の2商品
    RANK   : 人気ランキングの並び(1位から順に、GIFTS/POINTS の id) */
 const GIFTS = [
-  {id:"g-lift", cat:"リフト美顔器", name:"ELEKI LIFT", kana:"エレキリフト", img:"lift.webp",
+  {id:"g-lift", cat:"リフト美顔器", name:"ELEKI LIFT", kana:"エレキリフト", img:"lift-blue.webp",
    off:"38,054", after:"19,800", setItems:"リフトマスク1箱・ターバン・入浴剤3個",
    coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fl170/"},
-  {id:"g-dryer", cat:"ドライヤー", name:"SHOWER DRYER", kana:"シャワードライヤー", img:"dryer.webp",
+  {id:"g-dryer", cat:"ドライヤー", name:"SHOWER DRYER", kana:"シャワードライヤー", img:"dryer-white.webp",
    off:"7,718", after:"31,600", setItems:"ミストセラム・ターバン・入浴剤3個",
    coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-sd173/"},
   {id:"g-iron", cat:"ストレートアイロン", name:"3D SILK STRAIGHT IRON", long:true, kana:"3D シルクストレートアイロン", img:"iron.webp",
@@ -310,7 +309,7 @@ const GIFTS = [
    coupon:"#", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-3d138/"}
 ];
 const POINTS = [
-  {id:"p-brush", name:"ELEKI BRUSH＋", kana:"ブラシ型美顔器", yomi:"エレキブラシプラス", note:"頭皮・顔・ボディに使える美顔器", img:"brush.webp", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
+  {id:"p-brush", name:"ELEKI BRUSH＋", kana:"ブラシ型美顔器", yomi:"エレキブラシプラス", note:"頭皮・顔・ボディに使える美顔器", img:"brush-pink.webp", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
   {id:"p-pointer", name:"FACE HEART POINTER", kana:"カッサ×ポインター", yomi:"フェイスハートポインター", note:"カッサとポインターがひとつに", img:"pointer.webp", url:"https://item.rakuten.co.jp/brighte-onlineshop/br-hfp405/"}
 ];
 const RANK = ["g-lift", "p-brush", "g-dryer", "g-iron", "p-pointer"];
@@ -337,45 +336,51 @@ function renderAll() {
       <span class="bt__txt"><span class="bt__name">${r.name}</span><span class="bt__cat">${r.cat}</span><span class="bt__deal">${r.deal}</span></span>
     </a>`).join("");
 
+  /* 上の枠は後で作るバナー画像(720x480)に差し替え。今は商品写真＋文字の仮バナー */
+  const banner = (it, deal, lb, plus) => `
+      <a class="gift-bn" href="${it.url}" aria-label="${it.name} 商品ページ">
+        <img src="images/${it.img}" alt="${it.name} ${it.kana}" width="1000" height="1000" loading="lazy">
+        <p><span class="bn-brand">Brighte</span>${deal}${lb ? `<span class="bn-lb">${lb}</span>` : ""}${plus ? `<span class="bn-plus">${plus}</span>` : ""}</p>
+      </a>`;
+  const head = (it, cat, kana) => `
+      <p class="gift-cat">${cat}</p>
+      <h3 class="gift-name${it.long ? " is-long" : ""}">${it.name}</h3>
+      <p class="gift-kana">${kana}</p>`;
+  const PT20 = `<span class="off"><b>20</b><span class="off__u"><i class="p">%</i><i class="k">還元</i></span></span>`;
+
   document.getElementById("gifts").innerHTML = GIFTS.map(g => `
     <article class="gift" id="${g.id}">
       ${BOW}
-      <div class="gift-head">
-        <p class="gift-kana">${g.kana}</p>
-        <h3 class="gift-name${g.long ? " is-long" : ""}">${g.name}</h3>
-      </div>
-      <a class="gift-ph" href="${g.url}"><img src="images/${g.img}" alt="${g.name} ${g.kana}" width="1000" height="1000" loading="lazy"></a>
-      <div class="gift-cp">
-        <p class="gift-off">${offHtml(g.off)}</p>
+      ${banner(g, `<span class="bn-deal">${offHtml(g.off)}</span>`, "クーポン", "＋特別セット")}
+      ${head(g, g.cat, g.kana)}
+      <div class="gift-stub">
         <p class="gift-lb">クーポン</p>
+        <p class="gift-off">${offHtml(g.off)}</p>
         <p class="gift-after"><span>クーポン利用で</span><b>${g.after}</b><small>円相当</small></p>
-      </div>
-      <div class="tag-wrap">
-        <div class="tag">
-          <p class="tag-h">さらに特別セット付き</p>
-          <p class="tag-items">${g.setItems.split("・").map(t => `<span>${t}</span>`).join("・")}</p>
+        <div class="tag-wrap">
+          <div class="tag">
+            <p class="tag-h">さらに特別セット付き</p>
+            <p class="tag-items">${g.setItems.split("・").map(t => `<span>${t}</span>`).join("・")}</p>
+          </div>
         </div>
-      </div>
-      <div class="btns">
-        <a class="btn btn-coupon" data-coupon="${g.coupon}" href="${g.coupon}">${g.off}円OFFクーポン獲得</a>
-        <a class="btn btn-line" href="${g.url}">商品ページを見る</a>
+        <div class="btns">
+          <a class="btn btn-coupon" data-coupon="${g.coupon}" href="${g.coupon}">${g.off}円OFFクーポン獲得</a>
+          <a class="btn btn-line" href="${g.url}">商品ページを見る</a>
+        </div>
       </div>
     </article>`).join("");
 
   document.getElementById("pts").innerHTML = POINTS.map(p => `
     <article class="gift is-pt" id="${p.id}">
       ${BOW}
-      <div class="gift-head">
-        <p class="gift-kana">${p.yomi}</p>
-        <h3 class="gift-name">${p.name}</h3>
-      </div>
-      <a class="gift-ph" href="${p.url}"><img src="images/${p.img}" alt="${p.name} ${p.yomi}" width="1000" height="1000" loading="lazy"></a>
-      <div class="gift-cp">
-        <p class="gift-pt"><span class="lb">ポイント</span><span class="off"><b>20</b><span class="off__u"><i class="p">%</i><i class="k">還元</i></span></span></p>
-        <p class="gift-ptnote">${p.note}</p>
-      </div>
-      <div class="btns">
-        <a class="btn btn-coupon" href="${p.url}">${p.name}の商品ページへ</a>
+      ${banner(p, `<span class="bn-lb">ポイント</span><span class="bn-deal is-pt">${PT20}</span>`, "", "")}
+      ${head(p, p.kana, p.yomi)}
+      <div class="gift-stub">
+        <p class="gift-lb">ポイント</p>
+        <p class="gift-off">${PT20}</p>
+        <div class="btns">
+          <a class="btn btn-coupon" href="${p.url}">商品ページを見る</a>
+        </div>
       </div>
     </article>`).join("");
 
