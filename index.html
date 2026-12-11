@@ -168,6 +168,10 @@ footer .law{font-size:14px;color:#c9d2ea}
 .tabbar a+a{border-left:1px solid rgba(255,255,255,.14)}
 .tabbar a.is-here{background:var(--red)}
 .rail{display:none}
+/* 両脇の雪: PC(1240px以上)だけ・白いキラキラを少しだけ */
+.snow{display:none}
+@keyframes snowfall{from{transform:translate3d(0,-10vh,0)}to{transform:translate3d(var(--dx),110vh,0)}}
+@keyframes snowtw{0%,100%{opacity:var(--o)}50%{opacity:calc(var(--o) * .35)}}
 
 @media (min-width:768px){
   .sec{padding:56px 44px 60px}
@@ -184,6 +188,9 @@ footer .law{font-size:14px;color:#c9d2ea}
 
 /* ── PC 1240px以上: 両脇はタータン ─────── */
 @media (min-width:1240px){
+  .snow{display:block;position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .snow i{position:absolute;top:0;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.55);opacity:var(--o);animation:snowfall var(--d) linear var(--dl) infinite,snowtw 3s ease-in-out var(--dl) infinite}
+  @media (prefers-reduced-motion:reduce){.snow{display:none}}
   body{padding-bottom:0;background:var(--tartan)}
   .tabbar{display:none}
   .page{z-index:1;box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--gold),0 0 60px rgba(0,0,0,.45)}
@@ -219,11 +226,12 @@ footer .law{font-size:14px;color:#c9d2ea}
 </style>
 </head>
 <body>
+<div class="snow" id="snow" aria-hidden="true"></div>
 <div class="demo-band">制作確認用のデモページです</div>
 
 <main class="page">
 
-<h1 class="fv"><img src="images/fv.webp" alt="Rakuten 大感謝祭 12/19(土)10:00〜12/24(木)9:59 対象商品に使える最大38,054円OFFクーポン・対象商品ポイント20%還元・対象商品に特別セット" width="1400" height="1944"></h1>
+<h1 class="fv"><img src="images/fv-2.webp" alt="Rakuten 大感謝祭 12/19(土)10:00〜12/24(木)9:59 対象商品に使える最大38,054円OFFクーポン・対象商品ポイント20%還元・対象商品に特別セット" width="1400" height="1961"></h1>
 
 <div class="cd-band" aria-live="off"><span class="lb" id="cdLabel">大感謝祭 開始まで</span><span class="tm" id="cdTime"></span></div>
 
@@ -453,6 +461,26 @@ setupBoard();
 setupReveal();
 setupCountdown();
 setupNav();
+
+  /* 両脇の雪(中央700pxの外だけ) */
+  (function () {
+    const box = document.getElementById("snow");
+    if (!box) return;
+    const COUNT = 26;
+    let html = "";
+    for (let i = 0; i < COUNT; i++) {
+      const left = i % 2 === 0;
+      const pos = Math.random() * 0.9 + 0.05;
+      const x = left ? `calc((50vw - 350px) * ${pos.toFixed(3)})` : `calc(50vw + 350px + (50vw - 350px) * ${pos.toFixed(3)})`;
+      const size = (Math.random() * 3 + 2).toFixed(1);
+      const dur = (Math.random() * 14 + 16).toFixed(1);
+      const delay = (-Math.random() * 30).toFixed(1);
+      const dx = (Math.random() * 60 - 30).toFixed(0);
+      const op = (Math.random() * 0.35 + 0.45).toFixed(2);
+      html += `<i style="--x:${x};--s:${size}px;--d:${dur}s;--dl:${delay}s;--dx:${dx}px;--o:${op}"></i>`;
+    }
+    box.innerHTML = html;
+  })();
 </script>
 </body>
 </html>
