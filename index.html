@@ -293,7 +293,7 @@ footer .law{font-size:14px;color:#c9d2ea}
    GIFTS  : クーポン＋特別セットの3商品。after=クーポン利用後の金額(円相当)、setItems=特別セットの中身
             coupon が "#" の間はボタンを押せないだけ(文言はそのまま)
    POINTS : ポイント20%還元の2商品
-   ランキングは GIFTS → POINTS の掲載順で1〜5位 */
+   RANK   : 人気ランキングの並び(1位から順に、GIFTS/POINTS の id) */
 const GIFTS = [
   {id:"g-lift", cat:"リフト美顔器", name:"ELEKI LIFT", kana:"エレキリフト", img:"lift.webp",
    off:"38,054", after:"19,800", setItems:"リフトマスク1箱・ターバン・入浴剤3個",
@@ -309,6 +309,7 @@ const POINTS = [
   {id:"p-brush", name:"ELEKI BRUSH＋", kana:"ブラシ型美顔器", img:"brush.webp", url:"https://item.rakuten.co.jp/brighte-onlineshop/brt-fs145/"},
   {id:"p-pointer", name:"FACE HEART POINTER", kana:"カッサ×ポインター", img:"pointer.webp", url:"https://item.rakuten.co.jp/brighte-onlineshop/br-hfp405/"}
 ];
+const RANK = ["g-lift", "p-brush", "g-dryer", "g-iron", "p-pointer"];
 const SALE_START = Date.parse("2026-12-19T10:00:00+09:00");
 const SALE_END = Date.parse("2026-12-24T10:00:00+09:00");
 /* ▲ 編集箇所 ─────────────────────────── */
@@ -319,11 +320,12 @@ const offHtml = off => `<span class="off"><b>${off}</b><span class="off__u"><i c
 const BOW = `<img class="bow" src="images/bow.webp" alt="" width="420" height="280" loading="lazy">`;
 
 function renderAll() {
-  /* ランキング: 掲載順に1〜5位。5位から順にめくれる(--i) */
-  const rank = [
+  /* ランキング: RANK の順に1〜5位。5位から順にめくれる(--i) */
+  const all = [
     ...GIFTS.map(g => ({id:g.id, name:g.name, cat:g.cat, img:g.img, deal:`<span>${g.off}円OFFクーポン</span><span>＋特別セット</span>`})),
     ...POINTS.map(p => ({id:p.id, name:p.name, cat:p.kana, img:p.img, deal:"ポイント20%還元"}))
   ];
+  const rank = RANK.map(id => all.find(r => r.id === id));
   document.getElementById("rankRows").innerHTML = rank.map((r, i) => `
     <a class="bt__row" href="#${r.id}" style="--i:${rank.length - 1 - i}">
       <span class="bt__no"><b class="flap" data-n="${i + 1}">${i + 1}</b><small>位</small></span>
