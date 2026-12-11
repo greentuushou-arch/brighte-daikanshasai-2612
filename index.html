@@ -167,6 +167,11 @@ footer .law{font-size:14px;color:#c9d2ea}
 .tabbar a{display:grid;place-items:center;min-height:54px;padding:4px;font-size:15px;font-weight:500;letter-spacing:.04em;text-decoration:none;color:#fff;white-space:nowrap}
 .tabbar a+a{border-left:1px solid rgba(255,255,255,.14)}
 .tabbar a.is-here{background:var(--red)}
+.lineup{padding:52px var(--gut-r) 52px var(--gut-l);background:var(--navy-dk);border-top:1px solid rgba(196,154,60,.4)}
+.lu-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2.4vw,14px)}
+.lu-grid a{display:block;border:1px solid rgba(196,154,60,.45);transition:border-color .2s,transform .2s}
+.lu-grid a:hover{border-color:var(--gold);transform:translateY(-3px)}
+.lu-grid img{width:100%;aspect-ratio:1}
 .rail{display:none}
 /* 両脇の雪: PC(1240px以上)だけ・白いキラキラを少しだけ */
 .snow{display:none}
@@ -183,6 +188,7 @@ footer .law{font-size:14px;color:#c9d2ea}
   .gift-stub{margin-inline:-30px;padding:20px 30px 26px}
   .gift-stub .btns{grid-template-columns:1.3fr 1fr;width:100%}
   .gift.is-pt .gift-stub .btns{grid-template-columns:1fr;width:min(100%,440px)}
+  .lineup{padding:60px 44px}
   .caution{padding:44px}
 }
 
@@ -257,6 +263,11 @@ footer .law{font-size:14px;color:#c9d2ea}
   <h2 class="sec-h">ポイント20%還元</h2>
   <span class="sec-tie" aria-hidden="true"></span>
   <div class="gifts" id="pts"></div>
+</section>
+
+<!-- ▼ 4商品の画像(各商品ページへ) スーパーSALE会場と同じ -->
+<section class="lineup" aria-label="Brighteの4アイテム">
+  <div class="lu-grid" id="luGrid"></div>
 </section>
 
 <section class="caution">
@@ -385,6 +396,15 @@ function renderAll() {
         </div>
       </div>
     </article>`).join("");
+
+  const LINEUP = [
+    {name:"ELEKI LIFT", kana:"エレキリフト", img:"lift.webp", url:GIFTS[0].url},
+    {name:"ELEKI BRUSH＋", kana:"エレキブラシプラス", img:"brush.webp", url:POINTS[0].url},
+    {name:"SHOWER DRYER", kana:"シャワードライヤー", img:"dryer.webp", url:GIFTS[1].url},
+    {name:"3D SILK STRAIGHT IRON", kana:"3D シルクストレートアイロン", img:"iron.webp", url:GIFTS[2].url}
+  ];
+  document.getElementById("luGrid").innerHTML = LINEUP.map(it =>
+    `<a href="${it.url}"><img src="images/${it.img}" alt="${it.name} ${it.kana}の商品ページへ" width="1000" height="1000" loading="lazy"></a>`).join("");
 
   document.getElementById("railNav").innerHTML =
     GIFTS.map(g => `<li><a href="#${g.id}" data-nav="${g.id}"><b>${g.name}</b><small>${g.off}円OFFクーポン＋特別セット</small></a></li>`).join("") +
