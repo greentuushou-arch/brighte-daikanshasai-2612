@@ -91,7 +91,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 /* ── 贈りもの(クーポン＋特別セット) ─────── */
 .gifts{display:grid;gap:78px;margin-top:76px}
 /* カード: スーパーSALE最終ページと同じ並び(バナー→カテゴリ→商品名→点線の下にクーポン→ボタン) */
-.gift{--notch:var(--paper);position:relative;padding:56px 18px 0;text-align:center;color:var(--ink);background:#fbf7ee;border:4px solid #c8141f;border-radius:22px;box-shadow:inset 0 0 0 4px #fbf7ee,inset 0 0 0 5px #e9b3b6}
+.gift{--notch:var(--paper);position:relative;padding:50px 18px 0;text-align:center;color:var(--ink);background:#fbf7ee;border:4px solid #c8141f;border-radius:22px;box-shadow:inset 0 0 0 4px #fbf7ee,inset 0 0 0 5px #e9b3b6}
 /* 商品の上を横切る赤いサテンリボンと蝶結び */
 .bow{position:absolute;left:50%;top:-58px;width:156px;margin-left:-78px;height:auto}            
 /* 特別セット = 紐で吊るした荷札 */
@@ -100,31 +100,28 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .tag-h{margin:0;display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 10px;font-size:17px;font-weight:700;letter-spacing:.1em;color:var(--green)}
 .tag-items{margin:4px 0 0;font-size:16px;line-height:1.7}
 .tag-items span{white-space:nowrap}
-.gift-bn{display:grid;grid-template-columns:48% 1fr;align-items:center;gap:4%;aspect-ratio:720/480;padding:4%;background:radial-gradient(80% 90% at 100% 0,rgba(200,20,31,.08),transparent 60%),#fff;border-radius:10px;box-shadow:inset 0 0 0 1px #e6dcc6;text-decoration:none;color:var(--navy)}
-.gift-bn img{width:100%;aspect-ratio:1;border-radius:6px}
-.gift-bn p{margin:0;display:grid;justify-items:center;gap:6px;text-align:center}
-.gift-bn .bn-brand{font:500 clamp(14px,3.6vw,18px)/1 var(--num);letter-spacing:.12em}
-.gift-bn .bn-deal{font-size:min(10vw,52px);line-height:1;color:var(--red)}
-.gift-bn .bn-deal.is-pt{font-size:min(15vw,78px)}
-.gift-bn .bn-lb{font-size:clamp(16px,4.6vw,24px);font-weight:700;letter-spacing:.06em;color:var(--red)}
-.gift-bn .bn-plus{padding:3px 12px;border-radius:999px;background:var(--red);color:#fff;font-size:clamp(14px,3.6vw,17px);font-weight:700;letter-spacing:.06em}
-.gift-cat{display:inline-block;margin:18px 0 0;padding:3px 14px;border-radius:999px;background:var(--red);color:#fff;font-size:15px;font-weight:500;letter-spacing:.1em;line-height:1.6}
-.gift-name{margin:10px 0 0;font:600 min(10vw,48px)/1.1 var(--num);letter-spacing:.02em;color:var(--navy)}
-.gift-name.is-long{font-size:min(8.4vw,36px)}
-.gift-kana{margin:6px 0 0;font-size:15px;letter-spacing:.14em;color:var(--mute)}
-.gift-stub{position:relative;margin:22px -18px 0;padding:26px 18px 26px;background:radial-gradient(90% 80% at 50% 0,rgba(200,20,31,.06),transparent 70%);border-radius:0 0 18px 18px}
+.gift-bn{display:grid;place-items:center;aspect-ratio:720/480;border-radius:10px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 10px,transparent 10px 20px),#2f55a4;color:#fff;font-size:18px;font-weight:700;letter-spacing:.14em;text-decoration:none}
+.gift-cat{display:inline-block;margin:14px 0 0;padding:3px 14px;border-radius:999px;background:var(--red);color:#fff;font-size:15px;font-weight:500;letter-spacing:.1em;line-height:1.6}
+.gift-name{margin:6px 0 0;font:600 min(9vw,42px)/1.1 var(--num);letter-spacing:.02em;color:var(--navy)}
+.gift-name.is-long{font-size:min(7.4vw,32px)}
+.gift-kana{margin:4px 0 0;font-size:15px;letter-spacing:.14em;color:var(--mute)}
+.gift-stub{position:relative;margin:16px -18px 0;padding:16px 18px 20px;background:radial-gradient(90% 80% at 50% 0,rgba(200,20,31,.06),transparent 70%);border-radius:0 0 18px 18px}
 .gift-stub::before{content:"";position:absolute;left:18px;right:18px;top:0;border-top:2px dashed #e2a9ac}
 .gift-stub::after{content:"";position:absolute;left:-18px;right:-18px;top:-14px;height:28px;background:radial-gradient(circle at 0 50%,var(--notch) 13px,transparent 14px) left/28px 28px no-repeat,radial-gradient(circle at 100% 50%,var(--notch) 13px,transparent 14px) right/28px 28px no-repeat}
-.gift-lb{margin:0;font-size:22px;font-weight:700;letter-spacing:.2em;color:var(--red)}
-.gift-off{margin:12px 0 0;font-size:min(19vw,104px);line-height:1;color:var(--red)}
-.gift-after{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin:18px 0 0;color:var(--navy);white-space:nowrap}
-.gift-after span{flex-basis:100%;margin-bottom:6px;font-size:16px;font-weight:700;letter-spacing:.08em}
-.gift-after b{font:500 min(11vw,52px)/1 var(--num);letter-spacing:.01em}
-.gift-after small{font-size:min(5vw,22px);font-weight:700}
+.gift-lb{margin:0;font-size:18px;font-weight:700;letter-spacing:.2em;color:var(--red)}
+.gift-off{margin:6px 0 0;font-size:min(16vw,84px);line-height:1;color:var(--red)}
+.gift-after{display:flex;justify-content:center;align-items:baseline;gap:0 6px;margin:10px 0 0;color:var(--navy);white-space:nowrap}
+.gift-after span{font-size:16px;font-weight:700;letter-spacing:.08em}
+.gift-after b{font:500 min(9vw,40px)/1 var(--num);letter-spacing:.01em}
+.gift-after small{font-size:min(4.6vw,19px);font-weight:700}
 .gift.is-pt{--notch:var(--navy)}
-.gift.is-pt .gift-off .off{font-size:min(22vw,118px)}
+.gift.is-pt .gift-off .off{font-size:min(18vw,92px)}
 .gift.is-pt .btn{font-size:16px}
 .btns{display:grid;gap:10px;width:min(100%,420px);margin:24px auto 0}
+.gift .tag{margin-top:12px;padding-top:10px;padding-bottom:9px}
+.gift .tag-items{margin-top:2px;line-height:1.6}
+.gift .btns{margin-top:16px}
+.gift .btn{min-height:52px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:10px 16px;border-radius:999px;text-decoration:none;text-align:center;font-weight:700;font-size:17px;line-height:1.4;letter-spacing:.08em;transition:filter .2s,transform .12s,background .2s,color .2s}
 .btn:active{transform:translateY(2px)}
 .btn-coupon{background:var(--red);color:#fff}
@@ -177,9 +174,9 @@ footer .law{font-size:14px;color:#c9d2ea}
   .pt-sec{padding:56px 44px 60px}
   .gifts{gap:84px;margin-top:84px}
   .gift{padding:60px 30px 0}
-  .gift-name{font-size:44px}
-  .gift-name.is-long{font-size:36px}
-  .gift-stub{margin-inline:-30px;padding:30px 30px 32px}
+  .gift-name{font-size:40px}
+  .gift-name.is-long{font-size:32px}
+  .gift-stub{margin-inline:-30px;padding:20px 30px 26px}
   .gift-stub .btns{grid-template-columns:1.3fr 1fr;width:100%}
   .gift.is-pt .gift-stub .btns{grid-template-columns:1fr;width:min(100%,440px)}
   .caution{padding:44px}
@@ -337,11 +334,8 @@ function renderAll() {
     </a>`).join("");
 
   /* 上の枠は後で作るバナー画像(720x480)に差し替え。今は商品写真＋文字の仮バナー */
-  const banner = (it, deal, lb, plus) => `
-      <a class="gift-bn" href="${it.url}" aria-label="${it.name} 商品ページ">
-        <img src="images/${it.img}" alt="${it.name} ${it.kana}" width="1000" height="1000" loading="lazy">
-        <p><span class="bn-brand">Brighte</span>${deal}${lb ? `<span class="bn-lb">${lb}</span>` : ""}${plus ? `<span class="bn-plus">${plus}</span>` : ""}</p>
-      </a>`;
+  const banner = it => `
+      <a class="gift-bn" href="${it.url}" aria-label="${it.name} 商品ページ">バナーを貼る</a>`;
   const head = (it, cat, kana) => `
       <p class="gift-cat">${cat}</p>
       <h3 class="gift-name${it.long ? " is-long" : ""}">${it.name}</h3>
@@ -351,7 +345,7 @@ function renderAll() {
   document.getElementById("gifts").innerHTML = GIFTS.map(g => `
     <article class="gift" id="${g.id}">
       ${BOW}
-      ${banner(g, `<span class="bn-deal">${offHtml(g.off)}</span>`, "クーポン", "＋特別セット")}
+      ${banner(g)}
       ${head(g, g.cat, g.kana)}
       <div class="gift-stub">
         <p class="gift-lb">クーポン</p>
@@ -373,7 +367,7 @@ function renderAll() {
   document.getElementById("pts").innerHTML = POINTS.map(p => `
     <article class="gift is-pt" id="${p.id}">
       ${BOW}
-      ${banner(p, `<span class="bn-lb">ポイント</span><span class="bn-deal is-pt">${PT20}</span>`, "", "")}
+      ${banner(p)}
       ${head(p, p.kana, p.yomi)}
       <div class="gift-stub">
         <p class="gift-lb">ポイント</p>
